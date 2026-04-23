@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Jordy 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#ffe6e6, #fff);
+    font-family: Arial, sans-serif;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    text-align: center;
+    position: relative;
+}
+
+/* TEXTO */
+h1 {
+    color: #d6336c;
+    font-size: 35px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* CONEJO */
+.conejo {
+    font-size: 90px;
+    margin: 20px 0;
+}
+
+/* FLORES */
+.flor {
+    position: absolute;
+    font-size: 40px;
+}
+
+.rosa1 { top: -80px; left: -120px; }
+.rosa2 { top: -80px; right: -120px; }
+.tulipan1 { bottom: -80px; left: -120px; }
+.tulipan2 { bottom: -80px; right: -120px; }
+
+/* BOTONES */
+.botones {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#si {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #999;
+    color: white;
+    position: absolute;
+}
+
+/* CORAZONES */
+.corazon {
+    position: absolute;
+    color: red;
+    animation: caer 5s linear infinite;
+}
+
+@keyframes caer {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+    <source src="Ezio-Oliva-Siempre-Has-Sido-Tú-_-Videoclip-Oficial-_.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("click", () => {
+    const audio = document.getElementById("musica");
+    audio.play();
+});
+</script>
+
+<div class="contenedor">
+
+    <h1 id="mensaje">ROSARIO JINEZ LEON 💖 FELIZ SAN JORDY  PRINCESA </h1>
+
+    <!-- FLORES -->
+    <div class="flor rosa1">🌹</div>
+    <div class="flor rosa2">🌹</div>
+    <div class="flor tulipan1">🌷</div>
+    <div class="flor tulipan2">🌷</div>
+
+    <!-- CONEJO -->
+    <div class="conejo">🐰</div>
+
+    <!-- BOTONES -->
+    <div class="botones">
+        <button id="si" onclick="aceptar()">Sí 💖</button>
+        <button id="no">No 😢</button>
+    </div>
+
+</div>
+
+<script>
+
+    
+// BOTÓN NO QUE SE ESCAPA
+const btnNo = document.getElementById("no");
+
+btnNo.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btnNo.style.left = x + "px";
+    btnNo.style.top = y + "px";
+});
+
+// RESPUESTA SI
+function aceptar() {
+    document.getElementById("mensaje").innerHTML = "💖 Sabía que dirías que sí CONEJITA 💖";
+}
+
+// CORAZONES CAYENDO
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+
+
+
+
+
+
+    
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
